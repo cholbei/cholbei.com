@@ -1,3 +1,27 @@
+# Local credentials and environment overrides (keep example templates)
 .dev.vars
-.wrangler/
+.dev.vars.*
+!.dev.vars.example
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Dependencies, generated deployment assets and Cloudflare local state
 node_modules/
+/dist/
+.wrangler/
+
+# Logs and verification artifacts
+*.log
+/coverage/
+/playwright-report/
+/test-results/
+
+# Operating system and editor temporary files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~

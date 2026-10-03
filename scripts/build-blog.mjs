@@ -1,3 +1,4 @@
+import { applySEO } from './seo.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -23,3 +24,5 @@ for(const route of ['blog/',...posts.map(p=>`blog/${p.slug}/`)]){
 }
 write('sitemap.xml',sitemap);
 console.log('Built blog listing and two linked editorial articles.');
+
+applySEO();

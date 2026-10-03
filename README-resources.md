@@ -70,7 +70,8 @@ Static servers do not execute Pages Functions. Use Wrangler:
 
 ```powershell
 Copy-Item .dev.vars.example .dev.vars
-npx wrangler pages dev . --port 8788
+npm.cmd run build
+npx.cmd wrangler pages dev dist --port 8788
 ```
 
 Then visit:
@@ -91,7 +92,7 @@ node scripts/test-integrations.mjs
 
 ## Deployment
 
-Deploy the repository as a Cloudflare Pages project connected to GitHub. Use no framework preset and the repository root as the output directory. Configure secrets and variables before the production deployment. After deployment, run all four test URLs above with a real approved item ID.
+Deploy the repository as a Cloudflare Pages project connected to GitHub. Use no framework preset, build command `npm run build`, and output directory `dist`. Keep `functions/` at the project root. Configure secrets and variables before the production deployment. After deployment, run all four test URLs above with a real approved item ID.
 
 ## Known limitations and owner actions
 

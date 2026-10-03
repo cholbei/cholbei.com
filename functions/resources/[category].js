@@ -67,7 +67,7 @@ function page(group) {
       url: siteUrl + "/resources/?item=" + encodeURIComponent(item.id)
     }))
   };
-  const schema = JSON.stringify(list).replace(/</g, "\\u003c");
+  const schema = JSON.stringify([list, {"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[{"@type":"ListItem",position:1,name:"Home",item:siteUrl+"/"},{"@type":"ListItem",position:2,name:"Resources",item:siteUrl+"/resources/"},{"@type":"ListItem",position:3,name:group.label,item:canonical}]}]).replace(/</g, "\\u003c");
   const checks = group.checks.map(check => "<li>" + escapeHtml(check) + "</li>").join("");
   const cards = group.items.map(card).join("");
 
@@ -80,7 +80,7 @@ function page(group) {
     "<meta property=\"og:type\" content=\"website\"><meta property=\"og:title\" content=\"" + escapeHtml(title) + "\"><meta property=\"og:description\" content=\"" + escapeHtml(group.description) + "\"><meta property=\"og:url\" content=\"" + canonical + "\">",
     "<link rel=\"icon\" href=\"/assets/img/favicon.svg\" type=\"image/svg+xml\"><link rel=\"stylesheet\" href=\"/assets/css/style.css\"><link rel=\"stylesheet\" href=\"/resources/assets/resources.css\"><link rel=\"stylesheet\" href=\"/resources/assets/category.css\">",
     "<script type=\"application/ld+json\">" + schema + "</script>",
-    "<meta property=\"og:image\" content=\"https://cholbei.com/assets/img/social-media/cholbei-cover-wide-1640x624.png\"><meta property=\"og:image:alt\" content=\"Cholbei ? client-owned websites and web systems\"><meta name=\"twitter:card\" content=\"summary_large_image\">",
+    "<meta property=\"og:image\" content=\"https://cholbei.com/assets/img/social-media/cholbei-cover-wide-1640x624.png\"><meta property=\"og:image:alt\" content=\"Cholbei - Laravel products and development services\"><meta name=\"twitter:card\" content=\"summary_large_image\">",
     "<script src=\"/assets/js/analytics.js\" defer></script>",
     "</head><body class=\"resources-page\">",
     "<a class=\"skip-link\" href=\"#resources-main\">Skip to resources</a>",
@@ -89,8 +89,8 @@ function page(group) {
     "<section class=\"category-hero\"><div class=\"resources-container\"><p class=\"resource-breadcrumb\"><a href=\"/resources/\">Resources</a> / " + escapeHtml(group.label) + "</p><p class=\"resource-kicker\">Automated live ranking</p><h1>Top 5 " + escapeHtml(group.label) + "</h1><p class=\"resource-lead\">" + escapeHtml(group.description) + "</p></div></section>",
     "<section class=\"category-ranking\"><div class=\"resources-container\"><div class=\"results-heading\"><div><p class=\"resource-kicker\">Current shortlist</p><h2>Popular, well-rated choices</h2></div><p>Live Envato data</p></div><div class=\"resource-group-grid\">" + cards + "</div></div></section>",
     "<section class=\"category-method\"><div class=\"resources-container category-method-grid\"><article><p class=\"resource-kicker\">Selection guide</p><h2>How to choose</h2><p>" + escapeHtml(group.guide) + "</p></article><aside><h2>Before you buy</h2><ul class=\"buyer-checks\">" + checks + "</ul></aside></div></section>",
-    "<aside class=\"affiliate-disclosure\"><div class=\"resources-container\"><span>How this list works</span><p>Rankings are calculated from current rating, review-confidence and sales signals returned by Envato. They are not paid placements or personal hands-on reviews. Affiliate links may earn Cholbei a commission at no additional cost to you.</p></div></aside>",
-    "</main><footer class=\"resources-footer\"><div class=\"resources-container\"><div><a class=\"resource-brand\" href=\"/resources/\"><span>cholbei</span><i>/ resources</i></a><p>Useful tools for better web work.</p></div><div><a href=\"/resources/\">Browse all resources -&gt;</a><a href=\"/\">About Cholbei -&gt;</a></div></div><p class=\"resources-container copyright\">&copy; Cholbei. Third-party product names and trademarks belong to their respective owners.</p></footer>",
+    "<aside class=\"affiliate-disclosure\"><div class=\"resources-container\"><span>How this list works</span><p>Rankings are calculated from current rating, review-confidence and sales signals returned by Envato. They are not paid placements or personal hands-on reviews. Listings do not imply tested compatibility with CommerceCore. Affiliate links may earn Cholbei a commission at no additional cost to you.</p></div></aside>",
+    "</main><footer class=\"resources-footer\"><div class=\"resources-container\"><div><a class=\"resource-brand\" href=\"/resources/\"><span>cholbei</span><i>/ resources</i></a><p>Useful tools for better web work.</p></div><div><a href=\"/resources/\">Browse all resources -&gt;</a><a href=\"/\">Cholbei home -&gt;</a></div></div><p class=\"resources-container copyright\">&copy; Cholbei. Third-party product names and trademarks belong to their respective owners.</p></footer>",
     "</body></html>"
   ].join("");
 }
@@ -112,7 +112,8 @@ export async function onRequestGet(context) {
       }
     });
   } catch (error) {
-    const status = Number(error.status) || 503;
+    // Upstream integration failures are temporary, not missing category pages.
+    const status = 503;
     return new Response("Resource rankings are temporarily unavailable.", {
       status,
       headers: { "Content-Type": "text/plain; charset=utf-8", "Retry-After": "300", "X-Robots-Tag": "noindex" }

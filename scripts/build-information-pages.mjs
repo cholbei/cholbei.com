@@ -1,3 +1,4 @@
+import { applySEO } from './seo.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -43,6 +44,15 @@ const pages = [
   ] }
 ];
 
+// Product positioning is kept in the generator so rebuilds preserve it.
+Object.assign(pages[0], {kicker:'Laravel expertise - Built in Bangladesh', lead:'Laravel products for practical delivery.', intro:'Cholbei creates modular Laravel products, templates and development services for developers, small agencies and businesses.', sections:[
+['Our first product','<p><a href="../#products">Cholbei CommerceCore</a> is a modular Laravel commerce platform being prepared from an existing application. It brings CMS, ecommerce, inventory, orders, leads and administration into one extensible codebase.</p><p>The recommended first release includes Admin, Coupon, EcommerceCore, Inventory, Leads, Order, Template and User. It is in development and release preparation; final scope, pricing, licence, demo and support details will be published with the release.</p>'],
+['Who we build for','<p>Laravel developers can assess the foundation for their next project. Small agencies can discuss client implementations. Business buyers can ask for help defining and delivering their commerce workflows.</p>'],
+['Development services','<p>We also scope Laravel development, installation, customization and business websites. Each agreement defines deliverables, costs, account access, documentation and support.</p>'],
+['Templates and resources','<p>Explore <a href="../#work">free Cholbei templates</a>, <a href="../blog/">project planning guides</a> and <a href="../resources/">third-party resources</a>. Marketplace listings use API data and automated rankings; they do not imply personal testing or CommerceCore compatibility. Affiliate links may earn us a commission at no additional cost to you.</p>'] ]});
+Object.assign(pages[1], {kicker:'Products, services and support', lead:'Tell us what you want to build.', intro:'Ask about CommerceCore release updates, private beta interest, Laravel development, installation, customization or a business website.'});
+pages[1].sections[0][1]=pages[1].sections[0][1].replace('For project enquiries, existing project support, and general questions:','For CommerceCore release enquiries, private beta interest, development quotes and existing project support:');
+pages[1].sections[1][1]=pages[1].sections[1][1].replace('<ul>','<p>Say whether your enquiry concerns CommerceCore, a Laravel project or a website service. For product fit, include your Laravel experience, hosting setup and required commerce workflows.</p><ul>');
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
 const hasPublishedContent = (() => { try { return JSON.parse(read('automation/published.json')).length > 0; } catch { return false; } })();
 const hasSolutions = (() => { try { return JSON.parse(read('automation/published.json')).some(p => p.type !== 'blog'); } catch { return false; } })();
@@ -53,7 +63,7 @@ const oldFooter = home.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)[0]
 function header(prefix, homeHref, active = '') {
   const link = (slug, label) => `<a href="${prefix}${slug}/"${active === slug ? ' aria-current="page"' : ''}>${label}</a>`;
   const policies = pages.slice(2).map(p => link(p.slug, escape(p.title))).join('');
-  const nav = `<nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-nav><a href="${homeHref}#solutions">Solutions</a><a href="${homeHref}#packages">Packages</a><a href="${homeHref}#work">Work</a>${link('about-us', 'About us')}${link('contact-us', 'Contact us')}<details class="policy-menu"><summary>Policies</summary><div class="policy-menu-links">${policies}</div></details><a class="button button-small button-light" href="${prefix}contact-us/">Request a quote <span>↗</span></a></nav>`;
+  const nav = `<nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-nav><a href="${homeHref}#products">Products</a><a href="${homeHref}#solutions">Services</a><a href="${homeHref}#work">Free templates</a>${link('about-us', 'About us')}${link('contact-us', 'Contact us')}<details class="policy-menu"><summary>Policies</summary><div class="policy-menu-links">${policies}</div></details><a class="button button-small button-light" href="${prefix}contact-us/">Talk to Cholbei <span>↗</span></a></nav>`;
   return oldHeader.replace(/href="[^"]*" aria-label="Cholbei home"/, `href="${homeHref || './'}" aria-label="Cholbei home"`).replace(/<nav[\s\S]*?<\/nav>/, nav);
 }
 function footer(prefix, homeHref) {
@@ -72,7 +82,7 @@ for (const p of pages) {
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(p.title)} | Cholbei</title><meta name="description" content="${escape(p.intro)}"><meta name="theme-color" content="#11110f">
-<link rel="canonical" href="${canonical}"><meta property="og:title" content="${escape(p.title)} | Cholbei"><meta property="og:description" content="${escape(p.intro)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://cholbei.com/assets/img/social-media/cholbei-cover-wide-1640x624.png"><meta property="og:image:alt" content="Cholbei ? client-owned websites and web systems"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${canonical}"><meta property="og:title" content="${escape(p.title)} | Cholbei"><meta property="og:description" content="${escape(p.intro)}"><meta property="og:type" content="website"><meta property="og:url" content="${canonical}"><meta property="og:image" content="https://cholbei.com/assets/img/social-media/cholbei-cover-wide-1640x624.png"><meta property="og:image:alt" content="Cholbei Laravel products and development services"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/css/style.css"><link rel="stylesheet" href="../assets/css/information.css"><script src="../assets/js/main.js" defer></script>
 <script src="../assets/js/analytics.js" defer></script>
 </head><body class="information-page"><a class="skip-link" href="#main">Skip to content</a>
@@ -86,3 +96,5 @@ let sitemap = read('sitemap.xml');
 for (const p of pages) if (!sitemap.includes(`https://cholbei.com/${p.slug}/`)) sitemap = sitemap.replace('</urlset>', `  <url><loc>https://cholbei.com/${p.slug}/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>\n</urlset>`);
 write('sitemap.xml', sitemap);
 console.log('Built five information pages, homepage navigation, and sitemap.');
+
+applySEO();

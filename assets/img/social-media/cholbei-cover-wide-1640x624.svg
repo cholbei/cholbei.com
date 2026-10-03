@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1640" height="624" viewBox="0 0 1640 624" role="img" aria-labelledby="title desc">
   <title id="title">Cholbei wide social media cover</title>
-  <desc id="desc">Wide Cholbei cover for social platforms with centered, crop-safe branding.</desc>
+  <desc id="desc">Cholbei Laravel products, templates and development services.</desc>
   <defs>
     <pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse">
       <path d="M52 0H0V52" fill="none" stroke="#fffdf7" stroke-opacity=".045"/>
@@ -21,7 +21,7 @@
     <path d="m38 43.7 9.5 4.7 4.2-9.8"/>
   </g>
   <text x="655" y="258" fill="#c9ff4a" font-family="Arial,Helvetica,sans-serif" font-size="78" font-weight="900" letter-spacing="-4">cholbei</text>
-  <text x="655" y="340" fill="#fffdf7" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="800" letter-spacing="-1.5">Own your website.</text>
-  <text x="655" y="395" fill="#fffdf7" font-family="Georgia,Times New Roman,serif" font-size="43" font-style="italic">Own your infrastructure.</text>
-  <text x="660" y="450" fill="#aaa7a0" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="3">COMPLETE, CLIENT-OWNED WEB SYSTEMS</text>
+  <text x="655" y="340" fill="#fffdf7" font-family="Arial,Helvetica,sans-serif" font-size="40" font-weight="800" letter-spacing="-1.5">Laravel products.</text>
+  <text x="655" y="395" fill="#fffdf7" font-family="Georgia,Times New Roman,serif" font-size="43" font-style="italic">Build your next project.</text>
+  <text x="660" y="450" fill="#aaa7a0" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="3">PRODUCTS, TEMPLATES &amp; SERVICES</text>
 </svg>

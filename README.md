@@ -1,18 +1,18 @@
 # cholbei.com
 
-The public website for Cholbei: complete, modern, client-owned websites and lightweight web systems.
+The public website for Cholbei: Laravel products, free templates, development services and complementary affiliate resources.
 
 ## Positioning
 
-Cholbei designs, develops, deploys, documents, and hands over websites and web systems built in the client's own GitHub, Cloudflare, domain, and Google accounts. The client owns the code, infrastructure, credentials, and data.
+CommerceCore is the first product: a modular Laravel commerce platform currently in development and release preparation. Target audiences are Laravel developers, small agencies and businesses. Final scope, pricing, licence, demo and support terms are not published yet. Laravel development, installation, customization and business websites are separately scoped services.
 
 ## Service packs
 
-- Basic Website Pack
-- Business Website Pack
-- Advanced Web System Pack
+- Laravel development
+- Installation and customization
+- Business websites and lightweight systems
 
-The source of truth for the business and architecture is `Cholbei — New Business & Technical Model.md`.
+Current product positioning follows the sibling `cholbei/README.md`. The earlier business model document describes the previous service-focused positioning.
 
 ## Local preview
 
@@ -24,4 +24,10 @@ The marketing homepage can be served through XAMPP at `http://localhost/cholbei.
 
 ## Deployment
 
-Deploy the repository from GitHub through Cloudflare Pages so the static site and Pages Functions ship together. Keep the custom domain declared in `CNAME` until DNS/deployment migration is complete.
+Deploy through Cloudflare Pages with repository root `cholbei.com` (or `/` when this repository contains only the site), framework preset **None**, build command `npm run build`, and build output directory `dist`. Keep the `functions/` directory at the project root; Cloudflare compiles it separately from the static output. Do not publish the repository root: it contains automation records and development documentation.
+
+The build regenerates the information and blog pages, normalizes SEO metadata and structured data, runs the existing checks and the full static SEO audit, then copies only public pages and asset types to `dist`. Failure stops the build. `dist` is ignored by Git. Configure the Envato/Impact secrets and variables described in `README-resources.md` in Cloudflare before deployment. Preview hosts, API responses, affiliate redirects and Resources search/detail variants are noindexed; public landing/category/editorial pages are indexable by default.
+
+Run `npm.cmd run build` on Windows. Run `npm.cmd run check` for all offline checks, or `npm.cmd run check:seo` for metadata, sitemap, structured data, headings, image alt text and local link validation. Supported dynamic category pages are also checked with mocked marketplace data.
+
+Production verification must confirm all 14 sitemap URLs return 200 with matching canonical URLs, HTTPS/non-www redirects preserve paths, an unknown URL returns 404, API/affiliate responses carry noindex, and production Resources load with configured integrations. Submit `https://cholbei.com/sitemap.xml` in Google Search Console and inspect indexing and Core Web Vitals after deployment. Local checks cannot establish actual indexing, affiliate attribution, analytics receipt or field performance.

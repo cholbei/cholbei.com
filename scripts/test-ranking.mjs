@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { rankResources } from "../functions/_lib/rank.js";
 import { onRequestGet as categoryPage } from "../functions/resources/[category].js";
+import { onRequest as indexingMiddleware } from "../functions/resources/_middleware.js";
 
 const sample = [
   { id: "1", name: "Rated Template One", rating: 4.9, reviews: 120, sales: 900 },
@@ -64,4 +65,28 @@ const missing = await categoryPage({
 assert.equal(missing.status, 404);
 assert.equal(missing.headers.get("x-robots-tag"), "noindex");
 
-console.log("Automated ranking and category page checks passed.");
+for (const [url, env, expected] of [
+  ['https://cholbei.com/resources/', {}, null],
+  ['https://preview.cholbei.pages.dev/resources/admin-dashboards/', {}, 'noindex'],
+  ['https://cholbei.com/resources/?item=321', {}, 'noindex'],
+  ['https://cholbei.com/resources/?q=dashboard', {}, 'noindex'],
+  ['https://cholbei.com/resources/admin-dashboards/', {RESOURCES_INDEXING:'false'}, 'noindex']
+]) {
+  const response=await indexingMiddleware({request:new Request(url),env,next:async()=>new Response('page')});
+  assert.equal(response.headers.get('x-robots-tag'),expected,url);
+}
+for (const slug of ['admin-dashboards','saas-crm-ui','developer-templates']) {
+  const response=await categoryPage({request:new Request('https://cholbei.test/resources/'+slug+'/'),params:{category:slug},env,waitUntil});
+  assert.equal(response.status,200);
+  const body=await response.text();
+  assert.ok(body.includes('https://cholbei.com/resources/'+slug+'/'));
+  assert.match(body,/"@type":"BreadcrumbList"/);
+  assert.match(body,/rel="sponsored noopener noreferrer"/);
+  assert.match(body,/property="og:image:alt"/);
+}
+
+const outage=await categoryPage({request:new Request('https://cholbei.test/resources/admin-dashboards/'),params:{category:'admin-dashboards'},env:{},waitUntil});
+assert.equal(outage.status,503);
+assert.equal(outage.headers.get('x-robots-tag'),'noindex');
+assert.equal(outage.headers.get('retry-after'),'300');
+console.log("Automated ranking, category SEO, outage and indexing checks passed.");
