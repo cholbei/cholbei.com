@@ -20,7 +20,7 @@ The marketing homepage can be served through XAMPP at `http://localhost/cholbei.
 
 ## Resources
 
-`/resources/` is an isolated Envato/Impact affiliate discovery section. It is intentionally absent from the main navigation in v1. Product data remains live through Envato, affiliate links are generated server-side through Impact, and no product database is used.
+Hostinger is the first hosting affiliate placement on the homepage and `/resources/`, alongside the existing Envato/Impact asset discovery section. Resources is linked from the homepage navigation. Product data remains live through Envato, affiliate links are generated server-side through Impact, and no product database is used.
 
 ## Deployment
 
@@ -33,3 +33,9 @@ Run `npm.cmd run build` on Windows. Run `npm.cmd run check` for all offline chec
 Production verification must confirm all 14 sitemap URLs return 200 with matching canonical URLs, HTTPS/non-www redirects preserve paths, an unknown URL returns 404, API/affiliate responses carry noindex, and production Resources load with configured integrations. Submit `https://cholbei.com/sitemap.xml` in Google Search Console and inspect indexing and Core Web Vitals after deployment. Local checks cannot establish actual indexing, affiliate attribution, analytics receipt or field performance.
 
 Cloudflare deployment configuration is managed in the Pages dashboard. There is intentionally no `wrangler.toml`: the incomplete local configuration failed Pages CI validation because it lacked the existing project name. Set build command `npm run build`, output directory `dist`, and Functions compatibility date `2026-10-01` in the dashboard. Keep existing production/preview variables and secrets there. Local `npm run dev` pins the same date explicitly.
+
+## Hostinger partnership
+
+Partner referral: `https://www.hostinger.com?REFERRALCODE=ZFGHOSSAI3JC`; coupon: `ZFGHOSSAI3JC`. The supplied 20% discount is shown with eligibility and checkout terms, without guaranteed prices or compatibility claims. Links use `rel="sponsored noopener"` and nearby commission disclosure.
+
+`assets/img/partners/hostinger-partner.svg` is copied byte-for-byte from the supplied partner ZIP. Keep its colours, text and proportions unchanged and its background uncluttered. Remove the badge and partner claims if partner status ends. Recheck the coupon with Hostinger when offers change. No campaign or commission-rate promises are shown to visitors.
