@@ -12,7 +12,7 @@ export function publicPages() {
   return [...new Set(pages)];
 }
 const descriptions = {
-  'index.html': 'Explore Cholbei CommerceCore, a modular Laravel commerce platform in development, plus Laravel services, free templates and complementary resources.',
+  'index.html': 'Explore Cholbei CommerceCore, a modular Laravel commerce platform in development, plus Laravel services, a web development portfolio and complementary resources.',
   'about-us/index.html': 'Meet Cholbei: a Laravel product creator building CommerceCore, with development services, free templates and resources for developers and small agencies.',
   'contact-us/index.html': 'Contact Cholbei about CommerceCore release updates, private beta interest, Laravel development, installation, customization or a business website.',
   'privacy-policy/index.html': 'Read how Cholbei handles enquiries, website requests, analytics and affiliate tracking, and how to contact us about your personal information.',
