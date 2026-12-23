@@ -1,8 +1,9 @@
+import posts from '../content/blog.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { root } from '../automation/content.mjs';
-const routes=['blog/','blog/website-project-brief/','blog/website-handover-checklist/'];
+const routes=['blog/',...posts.map(p=>`blog/${p.slug}/`)];
 const titles=new Set();
 let links=0;
 for(const route of routes){

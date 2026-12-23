@@ -3,3 +3,5 @@
 @media(max-width:720px){.site-nav{gap:15px;padding:80px 24px 35px;overflow-y:auto;justify-content:flex-start}.menu-toggle.active{color:var(--ink)}.policy-menu{width:100%;text-align:center}.policy-menu summary{justify-content:center}.policy-menu-links{position:static;min-width:0;box-shadow:none;font-size:.9rem;text-align:center}.information-hero{padding:120px 0 45px}.information-layout{grid-template-columns:1fr;gap:40px;padding-block:35px 65px}.information-sidebar{position:static}.information-sidebar nav{gap:10px}.information-sidebar .text-link{display:none}.information-section h2{font-size:1.35rem}.footer-links{max-width:none}}
 
 .section-page-links{display:flex;flex-wrap:wrap;gap:16px 28px;margin:24px 0 32px}.information-hero nav{font-size:.85rem;color:#c5c3bb}.information-hero nav a{text-decoration:underline;text-underline-offset:4px}
+
+.resources-page .site-header{background:var(--ink)}.resources-page .resources-hero,.resources-page .category-hero{padding-top:160px}.about-menu summary:focus-visible{outline:2px solid var(--violet);outline-offset:5px}@media(max-width:720px){.resources-page .resources-hero,.resources-page .category-hero{padding-top:120px}}

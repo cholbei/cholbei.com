@@ -1,5 +1,7 @@
+import affiliateGuides from './affiliate-guides.mjs';
 // Editorial sources for the first two articles. Keep dates tied to real content changes.
 export default [
+  ...affiliateGuides,
   {
     slug: 'website-project-brief', type: 'blog', date: '2026-09-12',
     title: 'How to write a website project brief for your business',

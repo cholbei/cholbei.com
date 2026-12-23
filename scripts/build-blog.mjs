@@ -21,10 +21,18 @@ write('blog/index.html',renderIndex('blog',ledger.filter(p=>p.type==='blog'),hom
 let sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
 for(const route of ['blog/',...posts.map(p=>`blog/${p.slug}/`)]){
   const marker=`<loc>https://cholbei.com/${route}</loc>`;
-  if(!sitemap.includes(marker))sitemap=sitemap.replace('</urlset>',`  <url>${marker}<lastmod>2026-09-12</lastmod></url>\n</urlset>`);
+  const modified=posts.find(p=>route===`blog/${p.slug}/`)?.date || posts.map(p=>p.date).sort().at(-1);
+  if(!sitemap.includes(marker))sitemap=sitemap.replace('</urlset>',`  <url>${marker}<lastmod>${modified}</lastmod></url>\n</urlset>`);
+  else {
+    const begin=sitemap.lastIndexOf('<url>',sitemap.indexOf(marker));
+    const end=sitemap.indexOf('</url>',begin)+6;
+    let entry=sitemap.slice(begin,end);
+    entry=entry.includes('<lastmod>')?entry.replace(/<lastmod>[^<]*<\/lastmod>/,`<lastmod>${modified}</lastmod>`):entry.replace('</url>',`<lastmod>${modified}</lastmod></url>`);
+    sitemap=sitemap.slice(0,begin)+entry+sitemap.slice(end);
+  }
 }
 write('sitemap.xml',sitemap);
-console.log('Built blog listing and two linked editorial articles.');
+console.log(`Built blog listing and ${posts.length} linked editorial articles.`);
 
 migrateAllLinks();
 applySEO();

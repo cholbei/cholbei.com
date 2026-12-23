@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node scripts/check-resources.mjs && node scripts/test-resource-handlers.mjs && node scripts/test-ranking.mjs && node scripts/check-blog.mjs && node scripts/check-seo.mjs",
+    "check": "node scripts/check-resources.mjs && node scripts/test-resource-handlers.mjs && node scripts/test-ranking.mjs && node scripts/check-blog.mjs && node scripts/check-seo.mjs && node scripts/check-navigation.mjs",
     "test:integrations": "node scripts/test-integrations.mjs",
     "dev": "npm run build && wrangler pages dev dist --port 8788 --compatibility-date=2026-10-01",
     "build:blog": "node scripts/build-blog.mjs",

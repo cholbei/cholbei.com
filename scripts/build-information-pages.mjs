@@ -1,3 +1,4 @@
+import { renderSiteHeader } from '../functions/_lib/site-header.js';
 import { applySEO } from './seo.mjs';
 import { buildSectionPages, migrateLinks } from './build-section-pages.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -61,12 +62,7 @@ const pageLinks = prefix => pages.map(p => `<a href="${prefix}${p.slug}/">${esca
 let home = read('index.html');
 const oldHeader = home.match(/<header class="site-header"[\s\S]*?<\/header>/)[0];
 const oldFooter = home.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)[0];
-function header(prefix, homeHref, active = '') {
-  const link = (slug, label) => `<a href="${prefix}${slug}/"${active === slug ? ' aria-current="page"' : ''}>${label}</a>`;
-  const policies = pages.slice(2).map(p => link(p.slug, escape(p.title))).join('');
-  const nav = `<nav class="site-nav" id="site-nav" aria-label="Primary navigation" data-nav><a href="${homeHref}#products">Products</a><a href="${homeHref}#solutions">Services</a><a href="${homeHref}#work">Portfolio</a>${link('resources', 'Resources')}${link('about-us', 'About us')}${link('contact-us', 'Contact us')}<details class="policy-menu"><summary>Policies</summary><div class="policy-menu-links">${policies}</div></details><a class="button button-small button-light" href="${prefix}contact-us/">Talk to Cholbei <span>↗</span></a></nav>`;
-  return oldHeader.replace(/href="[^"]*" aria-label="Cholbei home"/, `href="${homeHref || './'}" aria-label="Cholbei home"`).replace(/<nav[\s\S]*?<\/nav>/, nav);
-}
+function header(prefix, homeHref, active = '') { return renderSiteHeader(prefix, active || 'home'); }
 function footer(prefix, homeHref) {
   const links = `<div class="footer-links"><a href="${homeHref}#solutions">Solutions</a><a href="${homeHref}#packages">Packages</a><a href="${homeHref}#ownership">Ownership</a><a href="${homeHref}#process">Process</a>${pageLinks(prefix)}${hasPublishedContent ? `<a href="${prefix}blog/">Blog</a>` : ''}${hasSolutions ? `<a href="${prefix}solutions/">Solutions guides</a>` : ''}<a href="${prefix}resources/">Resources</a><a href="https://github.com/cholbei" target="_blank" rel="noreferrer">GitHub ↗</a></div>`;
   return oldFooter.replace(/class="brand brand-footer" href="[^"]*"/, `class="brand brand-footer" href="${homeHref || './'}"`).replace(/<div class="footer-links">[\s\S]*?<\/div>/, links);

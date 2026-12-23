@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { root, publicPages } from './seo.mjs';
-for(const script of ['build-blog.mjs','check-resources.mjs','test-resource-handlers.mjs','test-ranking.mjs','check-blog.mjs','check-seo.mjs']){
+for(const script of ['build-blog.mjs','check-resources.mjs','test-resource-handlers.mjs','test-ranking.mjs','check-blog.mjs','check-seo.mjs','check-navigation.mjs']){
   const result=spawnSync(process.execPath,['scripts/'+script],{cwd:root,stdio:'inherit'});
   if(result.status!==0)process.exit(result.status||1);
 }

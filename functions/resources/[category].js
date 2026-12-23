@@ -1,3 +1,4 @@
+import { renderSiteHeader } from '../_lib/site-header.js';
 import { resourceCategories } from "../../config/featured-resources.js";
 import { getCategoryTop } from "../_lib/rank.js";
 import { escapeHtml } from "../_lib/security.js";
@@ -82,9 +83,10 @@ function page(group) {
     "<script type=\"application/ld+json\">" + schema + "</script>",
     "<meta property=\"og:image\" content=\"https://cholbei.com/assets/img/social-media/cholbei-cover-wide-1640x624.png\"><meta property=\"og:image:alt\" content=\"Cholbei - Laravel products and development services\"><meta name=\"twitter:card\" content=\"summary_large_image\">",
     "<script src=\"/assets/js/analytics.js\" defer></script>",
+    '<link rel="stylesheet" href="/assets/css/information.css"><script src="/assets/js/main.js" defer></script>',
     "</head><body class=\"resources-page\">",
     "<a class=\"skip-link\" href=\"#resources-main\">Skip to resources</a>",
-    "<header class=\"resources-header\"><div class=\"resources-container resources-nav\"><a class=\"resource-brand\" href=\"/resources/\"><span>cholbei</span><i>/ resources</i></a><a class=\"back-link\" href=\"/resources/\">All resources -&gt;</a></div></header>",
+    renderSiteHeader("/", "resources"),
     "<main id=\"resources-main\">",
     "<section class=\"category-hero\"><div class=\"resources-container\"><p class=\"resource-breadcrumb\"><a href=\"/resources/\">Resources</a> / " + escapeHtml(group.label) + "</p><p class=\"resource-kicker\">Automated live ranking</p><h1>Top 5 " + escapeHtml(group.label) + "</h1><p class=\"resource-lead\">" + escapeHtml(group.description) + "</p></div></section>",
     "<section class=\"category-ranking\"><div class=\"resources-container\"><div class=\"results-heading\"><div><p class=\"resource-kicker\">Current shortlist</p><h2>Popular, well-rated choices</h2></div><p>Live Envato data</p></div><div class=\"resource-group-grid\">" + cards + "</div></div></section>",

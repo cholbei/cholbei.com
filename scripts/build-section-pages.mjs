@@ -1,3 +1,4 @@
+import { renderSiteHeader } from '../functions/_lib/site-header.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { root, publicPages } from './seo.mjs';
@@ -37,4 +38,12 @@ export function buildSectionPages(){
  fs.writeFileSync(path.join(root,'index.html'),home);
 }
 
-export function migrateAllLinks(){for(const file of publicPages()){const target=path.join(root,file);fs.writeFileSync(target,migrateLinks(fs.readFileSync(target,'utf8')));}}
+export function migrateAllLinks(){
+ for(const file of publicPages()){
+  const target=path.join(root,file), depth=file.split('/').length-1;
+  const active=file==='index.html'?'home':file.split('/')[0];
+  let html=migrateLinks(fs.readFileSync(target,'utf8'));
+  html=html.replace(/<header class="(?:site-header|resources-header)"[\s\S]*?<\/header>/,renderSiteHeader('../'.repeat(depth),active));
+  fs.writeFileSync(target,html);
+ }
+}
