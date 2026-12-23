@@ -22,7 +22,7 @@ for(const route of routes){
   for(const match of html.matchAll(/(?:href|src)="([^" ]+)"/g)){
     const value=match[1];if(/^(?:https?:|mailto:|tel:)/.test(value))continue;
     const [relative,fragment]=value.split('#');
-    let target=relative?path.resolve(path.dirname(file),relative):file;
+    let target=relative?(relative.startsWith('/')?path.join(root,relative):path.resolve(path.dirname(file),relative)):file;
     assert.ok(fs.existsSync(target),`${route}: missing ${value}`);
     if(fs.statSync(target).isDirectory())target=path.join(target,'index.html');
     assert.ok(fs.existsSync(target),`${route}: missing index for ${value}`);

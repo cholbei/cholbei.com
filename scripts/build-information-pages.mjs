@@ -1,4 +1,5 @@
 import { applySEO } from './seo.mjs';
+import { buildSectionPages, migrateLinks } from './build-section-pages.mjs';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -72,13 +73,13 @@ function footer(prefix, homeHref) {
 }
 home = home.replace(oldHeader, header('', '')).replace(oldFooter, footer('', ''));
 if (!home.includes('assets/css/information.css')) home = home.replace('</head>', '<link rel="stylesheet" href="assets/css/information.css">\n</head>');
-write('index.html', home);
+write('index.html', migrateLinks(home));
 for (const p of pages) {
   const canonical = `https://cholbei.com/${p.slug}/`;
   const sections = p.sections.map(([title, body], i) => `<section class="information-section" id="section-${i + 1}"><h2>${escape(title)}</h2>${body}</section>`).join('\n');
   const toc = p.sections.map(([title], i) => `<a href="#section-${i + 1}">${escape(title)}</a>`).join('');
   mkdirSync(path.join(root, p.slug), { recursive: true });
-  write(`${p.slug}/index.html`, `<!doctype html>
+  write(`${p.slug}/index.html`, migrateLinks(`<!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(p.title)} | Cholbei</title><meta name="description" content="${escape(p.intro)}"><meta name="theme-color" content="#11110f">
@@ -90,11 +91,12 @@ ${header('../', '../', p.slug)}
 <main id="main"><section class="information-hero"><div class="container"><p class="kicker">${escape(p.kicker)}</p><h1>${escape(p.title)}</h1><p class="information-lead">${escape(p.lead)}</p><p>${escape(p.intro)}</p></div></section>
 <div class="container information-layout"><aside class="information-sidebar"><nav aria-label="On this page"><span class="kicker">On this page</span>${toc}</nav><a class="text-link" href="../contact-us/">Talk to Cholbei ↗</a></aside><div class="information-content">${sections}${pages.indexOf(p) >= 2 ? `<p class="policy-date">Last updated: <time datetime="${p.slug === 'privacy-policy' ? '2026-09-10' : '2026-09-08'}">${p.slug === 'privacy-policy' ? '10 September 2026' : '8 September 2026'}</time></p>` : ''}</div></div></main>
 ${footer('../', '../')}
-</body></html>\n`);
+</body></html>\n`));
 }
 let sitemap = read('sitemap.xml');
 for (const p of pages) if (!sitemap.includes(`https://cholbei.com/${p.slug}/`)) sitemap = sitemap.replace('</urlset>', `  <url><loc>https://cholbei.com/${p.slug}/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>\n</urlset>`);
 write('sitemap.xml', sitemap);
 console.log('Built five information pages, homepage navigation, and sitemap.');
 
+buildSectionPages();
 applySEO();
